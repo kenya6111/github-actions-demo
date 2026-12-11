@@ -1,4 +1,4 @@
-name: first-workflow
+name: yeahworkflow
 on: [push]
 
 jobs:
