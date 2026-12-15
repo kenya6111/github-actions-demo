@@ -1,5 +1,13 @@
 name: Example Workflow
-on: [push]
+
+on:
+  workflow_dispatch:
+    inputs:
+      who-to-greet:
+        description: Who to greet in the log
+        required: true
+        default: 'World'
+        type: string
 
 jobs:
   say-hello:
@@ -12,6 +20,6 @@ jobs:
       # actions/hello-world-javascript-action@v1.2.3
       - name: Print to Log
         id: print-to-log
-        uses: actions/hello-world-javascript-action@79ac0da13ee392da3fdd151813d5ce4658cb7e27
+        uses: actions/hello-world-javascript-action@main
         with:
           who-to-greet: ${{ inputs.who-to-greet }}
