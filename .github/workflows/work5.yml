@@ -1,4 +1,4 @@
-name: working dirs and shells
+name: checkout
 on: [push]
 
 jobs:
