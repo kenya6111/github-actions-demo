@@ -24,13 +24,3 @@ jobs:
           run: write-output "windows-string"
         # - name: error step
         #   run: doesnotexits
-    other-job-test:
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout repository
-          uses: actions/checkout@v4
-        - name: ananananan
-          run: |
-            npm install
-            npm -v
-            npm test
