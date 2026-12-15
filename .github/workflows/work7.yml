@@ -1,0 +1,27 @@
+name: checkout actions
+on: [push]
+
+jobs:
+    checkout:
+      runs-on: ubuntu-latest
+      steps:
+        - name: list files before
+          run: ls -a
+        - uses: action/checkout@v3
+        - name: list files after
+          run: ls -a
+    checkout-and-displayfile:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Display working directory list files
+              run: ls -a
+            - name: Checkout
+              run: |
+                git init
+                git remote add origin "https://$GITHUB_ACTOR:${{secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY.git"
+                git fetch origin
+                git checkout main
+            - name: list file after
+              run: ls -a
+
+                
