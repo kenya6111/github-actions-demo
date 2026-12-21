@@ -1,0 +1,20 @@
+name: matrix-practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dir:
+          - services/slack-metrics
+          - ops/db-migrator
+          - services/foo
+
+    steps:
+      - name: Show directory
+        run: |
+          echo "今回の対象は ${{ matrix.dir }} です"
