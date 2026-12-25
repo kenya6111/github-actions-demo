@@ -1,0 +1,17 @@
+name: GITHUB_TOKEN practice 1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that GITHUB_TOKEN exists
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: test -n "$GITHUB_TOKEN"
+# - secrets.GITHUB_TOKEN が存在するか確認
