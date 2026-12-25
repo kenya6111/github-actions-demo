@@ -1,6 +1,7 @@
 name: checkout
-on: [push]
-
+# on: [push]
+on:
+  workflow_dispatch:
 jobs:
     checkout-and-displayfile:
         runs-on: ubuntu-latest
