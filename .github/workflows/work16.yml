@@ -1,8 +1,7 @@
 name: PR comment practice 1
 
 on:
-  pull_request:
-    types: [opened]
+  workflow_dispatch:
 
 jobs:
   show-pr-number:

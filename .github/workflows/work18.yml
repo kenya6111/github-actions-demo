@@ -1,8 +1,7 @@
 name: PR comment practice 3
 
 on:
-  pull_request:
-    types: [opened]
+  workflow_dispatch:
 
 permissions:
   issues: write
