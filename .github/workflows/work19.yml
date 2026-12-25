@@ -1,0 +1,16 @@
+name: workflow_run practice 1
+
+on:
+  workflow_run:
+    workflows: [first-workflow]
+    types: [completed]
+
+jobs:
+  show-event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show workflow run information
+        run: |
+          echo "workflow: ${{ github.event.workflow_run.name }}"
+          echo "status: ${{ github.event.workflow_run.status }}"
+          echo "conclusion: ${{ github.event.workflow_run.conclusion }}"

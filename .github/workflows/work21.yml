@@ -1,0 +1,15 @@
+name: workflow_run practice 3
+
+on:
+  workflow_run:
+    workflows: [first-workflow]
+    types: [completed]
+
+jobs:
+  show-branch-and-sha:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show source information
+        run: |
+          echo "branch: ${{ github.event.workflow_run.head_branch }}"
+          echo "sha: ${{ github.event.workflow_run.head_sha }}"
