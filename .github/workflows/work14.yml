@@ -1,0 +1,21 @@
+name: repository-events
+
+on: 
+  push:
+  pull_request:
+    types: [opened,assigned,synchronize]
+  issues: 
+    types: [opened]
+
+jobs:
+  checkout-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: |
+          echo $GITHUB_SHA 
+          echo $GITHUB_REF
+      - uses: actions/checkout@v3
+
+# GITHUB_REF は、ワークフローを起動した ブランチやタグの参照名 が入る環境変数です。
+# 一方、GITHUB_SHA はそのイベントで対象になった具体的なコミットIDです。
