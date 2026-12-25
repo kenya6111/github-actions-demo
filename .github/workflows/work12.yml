@@ -15,3 +15,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: test -n "$GITHUB_TOKEN"
 # - secrets.GITHUB_TOKEN が存在するか確認
+
+#test -n "$GITHUB_TOKEN" は、GITHUB_TOKEN が空でないことを確認するコマンドです。
+#- test：条件を判定するシェルコマンド
+#- -n：文字列の長さが0より大きい、つまり空でない
+#- "$GITHUB_TOKEN"：環境変数の値
