@@ -1,0 +1,16 @@
+name: Manual update release PR's note
+
+on:
+  workflow_dispatch:
+    inputs:
+      the_next_release_branch:
+        description: 'リリース内容を更新するリリースPRのrelease branch名（フォーマット：release/YYYY-MM-DD）'
+
+jobs:
+  edit-pr:
+    runs-on: ubuntu-latest
+    env:
+      GItHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+    steps:
+      - name: echo a string
+        run: echo "hello"
