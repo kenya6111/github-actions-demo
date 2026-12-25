@@ -1,0 +1,14 @@
+name: PR comment practice 1
+
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  show-pr-number:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show pull request information
+        run: |
+          echo "repository: ${{ github.repository }}"
+          echo "pull request number: ${{ github.event.pull_request.number }}"
