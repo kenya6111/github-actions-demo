@@ -14,3 +14,46 @@ jobs:
     steps:
       - name: echo a string
         run: echo "hello"
+      - name: Checkout
+        uses: actions/checkout@latest
+        with:
+          fetch-depth: 0
+      - name: Edit Pull Request
+        env: 
+          THE_NEXT_RELEASE_BRANCH: ${{inputs.the_next_release_branch}}
+        run: |
+          DIFF=$(git log --first-parent --oneline "origin/main..origin/${THE_NEXT_RELEASE_BRANCH}")
+          DIFF=$(echo "$DIFF" | sed -E "s/^.*(#[0-9]+).*$/- \1/g")
+          RELEASE_TITLE=$(echo "$THE_NEXT_RELEASE_BRANCH" | sed -e "s/release/Release/")
+          RELEASE_DATE=$(echo "$THE_NEXT_RELEASE_BRANCH" | sed -e "s/release\////")
+          gh pr edit "$THE_NEXT_RELEASE_BRANCH" \
+          --title "$RELEASE_TITLE" \
+          --body "# 概要
+          ${RELEASE_DATE}リリース予定のリリースPR
+
+          ### 対応tag
+          * api: 
+          * scheduler: 
+          * worker:
+
+          ## 前リリースからの変更点
+
+          <以下がマスターブランチとリリースブランチの差分一覧です。下記の項目に応じて分類してください>
+          $DIFF
+
+          ### 新機能
+          -
+          ### バグ修正
+          -
+          ### リファクタリング
+          - 
+          ### ライブラリのバージョンアップ
+          - 
+          ### CI/CD等 Productionコード外の修正
+          - 
+          ### terraformのapplyが必要なもの
+          - 
+
+          ## dev, stgでのテスト実施項目
+          -"
+
